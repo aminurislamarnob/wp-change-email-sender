@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/aiarnob
 Tags: wp change email sender, wp change default email sender, wordpress default email sender change, wp default email change, wp default email sender name change
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 3.3.2
+Stable tag: 3.3.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -70,6 +70,9 @@ If you find this plugin useful, consider supporting its development through a [d
 
 == Changelog ==
 
+= 3.3.3 =
+* Fix: Remove a stray `wp-change-email-sender.zip` file that was accidentally included in the plugin folder by our release automation since 3.3.0. The file was only a zipped copy of the plugin's own files and was never loaded or executed, but some security scanners flagged it. Updating removes it.
+
 = 3.3.2 =
 * Compatibility: Tested and verified with WordPress 7.0, 7.1, and 7.2 (and PHP up to 8.6).
 * Fix: Resolve default `wordpress@` sender domain from `network_home_url()` first in `OverrideEmailSender` to match WordPress core `wp_mail()` behaviour behind reverse proxies and containers.
@@ -101,6 +104,9 @@ If you find this plugin useful, consider supporting its development through a [d
 * Checked with latest version of WordPress.
 
 == Upgrade Notice ==
+
+= 3.3.3 =
+Removes a stray ZIP file that versions 3.3.0–3.3.2 accidentally included in the plugin folder and some security scanners flagged. Recommended update.
 
 = 3.3.0 =
 We've upgraded to a lightning-fast, dedicated premium React dashboard! All your existing sender settings will automatically and seamlessly migrate over as soon as you update.
