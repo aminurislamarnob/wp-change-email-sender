@@ -17,6 +17,7 @@
 .gitattributes
 /**/.DS_Store
 /**/.gitkeep
+*.zip
 /**/\*.LICENCE.txt
 package.json
 package-lock.json

@@ -34,22 +34,25 @@ jobs:
           npm run build
 
       - name: Create plugin zip
+        # Build outside the workspace: the WordPress.org deploy step below publishes
+        # the workspace, so a ZIP left there would ship inside the plugin.
         run: |
-          rsync -rc --exclude-from=.distignore ./ wp-change-email-sender/ --delete --delete-excluded
-          zip -r wp-change-email-sender.zip wp-change-email-sender/
+          rsync -rc --exclude-from=.distignore ./ "$RUNNER_TEMP/wp-change-email-sender/" --delete --delete-excluded
+          cd "$RUNNER_TEMP"
+          zip -r -q wp-change-email-sender.zip wp-change-email-sender/
           rm -rf wp-change-email-sender
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: wp-change-email-sender
-          path: wp-change-email-sender.zip
+          path: ${{ runner.temp }}/wp-change-email-sender.zip
           retention-days: 30
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          files: wp-change-email-sender.zip
+          files: ${{ runner.temp }}/wp-change-email-sender.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
