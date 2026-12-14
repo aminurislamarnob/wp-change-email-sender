@@ -65,7 +65,7 @@ class Settings {
 	public function enqueue_admin_settings_scripts() {
 		$screen = get_current_screen();
 
-		if ( 'settings_page_wp_change_email_sender-settings' !== $screen->id ) {
+		if ( ! $screen || 'settings_page_wp_change_email_sender-settings' !== $screen->id ) {
 			return;
 		}
 
@@ -84,6 +84,12 @@ class Settings {
 			$asset_file['dependencies'],
 			$asset_file['version'],
 			true
+		);
+
+		wp_set_script_translations(
+			$handle,
+			'wp-change-email-sender',
+			WP_CHANGE_EMAIL_SENDER_DIR . '/languages'
 		);
 
 		wp_add_inline_script(

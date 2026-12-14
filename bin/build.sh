@@ -67,8 +67,8 @@ status "Installing dependencies... 📦"
 cd $BUILD_DIR
 composer install --optimize-autoloader --no-dev -q
 
-# Remove composer files
-rm composer.json composer.lock
+# Remove composer lock and package lock files
+rm composer.lock
 rm package-lock.json
 
 # go one up, to the build dir

@@ -14,7 +14,7 @@ final class WpChangeEmailSender {
      *
      * @var string
      */
-    public $version = '3.3.1';
+    public $version = '3.3.2';
 
     /**
      * Instance of self
@@ -98,6 +98,13 @@ final class WpChangeEmailSender {
 	 * @return void
 	 */
 	public function register_rest_route() {
+        if ( empty( $this->container['admin_settings_rest'] ) ) {
+            $this->container['admin_settings_rest'] = new Admin\REST\SettingsController();
+        }
+        if ( empty( $this->container['test_email_rest'] ) ) {
+            $this->container['test_email_rest'] = new Admin\REST\TestEmailController();
+        }
+
         $this->container['admin_settings_rest']->register_routes();
         $this->container['test_email_rest']->register_routes();
 	}
@@ -156,11 +163,12 @@ final class WpChangeEmailSender {
     /**
      * Load plugin text domain for translations.
      *
+     * WordPress 4.6+ automatically loads translations just-in-time for plugins
+     * hosted on WordPress.org; retained as a no-op for backward compatibility.
+     *
      * @return void
      */
-    public function load_textdomain() {
-        load_plugin_textdomain( 'wp-change-email-sender', false, dirname( WP_CHANGE_EMAIL_SENDER_BASENAME ) . '/languages' );
-    }
+    public function load_textdomain() {}
 
     /**
      * Initialize the actions
@@ -190,8 +198,8 @@ final class WpChangeEmailSender {
     public function init_classes() {
         $this->container['scripts'] = new Assets();
         $this->container['admin_settings'] = new Admin\Settings();
-		$this->container['admin_settings_rest'] = new Admin\REST\SettingsController();
-		$this->container['test_email_rest'] = new Admin\REST\TestEmailController();
+		$this->container['admin_settings_rest'] = $this->container['admin_settings_rest'] ?? new Admin\REST\SettingsController();
+		$this->container['test_email_rest'] = $this->container['test_email_rest'] ?? new Admin\REST\TestEmailController();
 		$this->container['email_sender'] = new OverrideEmailSender();
     }
 
@@ -276,7 +284,7 @@ final class WpChangeEmailSender {
         $template_path = $this->get_template_path( $template_name );
 
         if ( ! file_exists( $template_path ) ) {
-            _doing_it_wrong( __FUNCTION__, sprintf( '<code>%s</code> does not exist.', esc_html( $template_path ) ), WP_CHANGE_EMAIL_SENDER_PLUGIN_VERSION );
+            _doing_it_wrong( __FUNCTION__, sprintf( '<code>%s</code> does not exist.', esc_html( $template_path ) ), esc_html( WP_CHANGE_EMAIL_SENDER_PLUGIN_VERSION ) );
 
             return;
         }
