@@ -99,7 +99,8 @@ class OverrideEmailSender {
             try {
                 $phpmailer->addReplyTo( $validated_email );
             } catch ( \PHPMailer\PHPMailer\Exception $e ) {
-                $this->original_from_email = '';
+                // PHPMailer rejected the address; send the email without a Reply-To.
+                unset( $e );
             }
         }
 
@@ -123,8 +124,7 @@ class OverrideEmailSender {
             return '';
         }
 
-        // Get rid of www.
-        $sitename = strtolower( $sitename );
+        // Get rid of www. The host is not lowercased, because core wp_mail() does not lowercase it either.
         if ( substr( $sitename, 0, 4 ) === 'www.' ) {
             $sitename = substr( $sitename, 4 );
         }

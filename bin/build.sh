@@ -53,7 +53,7 @@ status "Generating build... 👷‍♀️"
 
 # Copy all files
 status "Copying files... ✌️"
-FILES=(wp-change-email-sender.php readme.txt dist includes templates assets languages composer.json composer.lock package.json package-lock.json)
+FILES=(wp-change-email-sender.php readme.txt dist includes templates assets languages composer.json composer.lock)
 
 
 for file in ${FILES[@]}; do
@@ -67,9 +67,8 @@ status "Installing dependencies... 📦"
 cd $BUILD_DIR
 composer install --optimize-autoloader --no-dev -q
 
-# Remove composer lock and package lock files
+# Remove the composer lock file
 rm composer.lock
-rm package-lock.json
 
 # go one up, to the build dir
 status "Creating archive... 🎁"
