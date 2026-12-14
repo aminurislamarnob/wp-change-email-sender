@@ -96,7 +96,12 @@ class OverrideEmailSender {
         $validated_email = filter_var( $this->original_from_email, FILTER_VALIDATE_EMAIL );
 
         if ( $validated_email ) {
-            $phpmailer->addReplyTo( $validated_email );
+            try {
+                $phpmailer->addReplyTo( $validated_email );
+            } catch ( \PHPMailer\PHPMailer\Exception $e ) {
+                // PHPMailer rejected the address; send the email without a Reply-To.
+                unset( $e );
+            }
         }
 
         // Reset for the next wp_mail() call.
@@ -109,18 +114,17 @@ class OverrideEmailSender {
      * @return string
      */
     private function get_default_email() {
-        $server_name = isset( $_SERVER['SERVER_NAME'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_NAME'] ) ) : '';
+        $sitename = wp_parse_url( network_home_url(), PHP_URL_HOST );
 
-        if ( empty( $server_name ) ) {
-            $server_name = wp_parse_url( network_home_url(), PHP_URL_HOST );
+        if ( empty( $sitename ) && isset( $_SERVER['SERVER_NAME'] ) ) {
+            $sitename = sanitize_text_field( wp_unslash( $_SERVER['SERVER_NAME'] ) );
         }
 
-        if ( empty( $server_name ) ) {
+        if ( empty( $sitename ) ) {
             return '';
         }
 
-        // Get rid of www.
-        $sitename = strtolower( $server_name );
+        // Get rid of www. The host is not lowercased, because core wp_mail() does not lowercase it either.
         if ( substr( $sitename, 0, 4 ) === 'www.' ) {
             $sitename = substr( $sitename, 4 );
         }

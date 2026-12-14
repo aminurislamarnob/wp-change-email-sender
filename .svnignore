@@ -26,7 +26,6 @@ webpack-dependency-mapping.js
 webpack-entries.js
 base-tailwind.config.js
 composer.lock
-composer.json
 .editorconfig
 .wordpress-org
 .distignore

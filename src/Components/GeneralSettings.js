@@ -63,6 +63,8 @@ const GeneralSettings = () => {
           <CardBody className="wpces-form-section-body">
             <div className="wpces-settings-group">
               <TextControl
+                __next40pxDefaultSize
+                __nextHasNoMarginBottom
                 label={__("Email Sender Name", "wp-change-email-sender")}
                 help={__(
                   'The "From" name used for outgoing WordPress emails.',
@@ -75,6 +77,8 @@ const GeneralSettings = () => {
             </div>
             <div className="wpces-settings-group">
               <TextControl
+                __next40pxDefaultSize
+                __nextHasNoMarginBottom
                 label={__("Sender Email Address", "wp-change-email-sender")}
                 help={__(
                   'The "From" address used for outgoing WordPress emails.',
@@ -88,6 +92,7 @@ const GeneralSettings = () => {
             </div>
             <div className="wpces-settings-group">
               <ToggleControl
+                __nextHasNoMarginBottom
                 label={__("Force From Name", "wp-change-email-sender")}
                 help={__(
                   "Overrides the From Name set by WooCommerce, Contact Form 7, and other plugins.",
@@ -99,6 +104,7 @@ const GeneralSettings = () => {
             </div>
             <div className="wpces-settings-group">
               <ToggleControl
+                __nextHasNoMarginBottom
                 label={__("Force From Email", "wp-change-email-sender")}
                 help={__(
                   "Overrides the From Email Address set by WooCommerce, Contact Form 7, and other plugins.",

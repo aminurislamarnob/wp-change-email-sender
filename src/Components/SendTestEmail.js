@@ -83,6 +83,8 @@ const SendTestEmail = () => {
           <CardBody className="wpces-form-section-body">
             <div className="wpces-settings-group">
               <TextControl
+                __next40pxDefaultSize
+                __nextHasNoMarginBottom
                 label={__("Recipient Email Address", "wp-change-email-sender")}
                 help={__(
                   "Send a test email to verify your sender settings are working correctly.",
@@ -96,6 +98,7 @@ const SendTestEmail = () => {
             </div>
             <div className="wpces-settings-group">
               <TextareaControl
+                __nextHasNoMarginBottom
                 label={__("Email Body", "wp-change-email-sender")}
                 help={__(
                   "Optional custom message to include in the test email.",
